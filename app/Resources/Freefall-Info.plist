@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Jarvis Community</string>
+	<key>CFBundleExecutable</key>
+	<string>JarvisAgent</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.jarviscommunity.agent</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Jarvis Community</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>Jarvis uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Jarvis uses Apple Events to control apps on your Mac when you ask it to.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>MIT License</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Jarvis uses the microphone for push-to-talk and listens between replies when you enable hands-free mode.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Jarvis looks at your screen so it can see what you ask about and check its own work.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>When your speech setting cannot transcribe a push to talk, Jarvis uses Apple's speech recognition on this Mac. Nothing is sent for it.</string>
+</dict>
+</plist>

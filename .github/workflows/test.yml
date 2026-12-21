@@ -1,0 +1,30 @@
+name: Jarvis checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S jarvis.py --self-test
+      - run: python -m unittest discover -s tests -p test_console.py
+      - if: runner.os == 'Windows'
+        run: |
+          python install.py --dev
+          .\.runtime\venv\Scripts\python.exe -m pytest
+      - if: runner.os == 'macOS'
+        run: |
+          python install.py --mac-app --dev
+          .runtime/venv/bin/python -m pytest
