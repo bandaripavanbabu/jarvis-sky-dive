@@ -450,7 +450,7 @@ struct SettingsView: View {
                 launchNote = state.loginItem.note
             }))
             if let launchNote { Text(launchNote).font(T.callout).foregroundStyle(P.ink2) }
-            Text("Community edition. Update from the source repository and rebuild.")
+            Text("jarvis sky dive • Update from the source repository and rebuild.")
 
         }
         .onAppear {

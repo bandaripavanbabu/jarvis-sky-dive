@@ -81,7 +81,7 @@ def load():
         return QuickSpeech()
     except Exception as exc:
         print(
-            f"Jarvis V2: {type(exc).__name__} loading Parakeet. Whisper remains active.",
+            f"jarvis sky dive: {type(exc).__name__} loading Parakeet. Whisper remains active.",
             file=sys.stderr,
         )
         return None

@@ -1,8 +1,8 @@
-"""What Jarvis Community.app itself is missing, for `freefall doctor`.
+"""What jarvis sky dive.app itself is missing, for `freefall doctor`.
 
 `freefall doctor` runs in a terminal, and macOS gives that terminal its own
 permissions. After an install done by an AI agent, the grants often end up
-on the terminal while Jarvis Community.app has none, and the app "does not take
+on the terminal while jarvis sky dive.app has none, and the app "does not take
 input". The app records its own grants in
 ~/Library/Application Support/JarvisCommunity/readiness.json (written by
 FreefallCore/InputReadiness.swift at launch and on each request: no keys, no
@@ -18,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 STATUS_FILE = Path("Library/Application Support/JarvisCommunity/readiness.json")
-APP_PLACES = (Path(__file__).resolve().parents[2] / ".runtime" / "Jarvis Community.app",)
+APP_PLACES = (Path(__file__).resolve().parents[2] / ".runtime" / "jarvis sky dive.app",)
 SETTINGS = "System Settings > Privacy & Security"
 
 
@@ -27,7 +27,7 @@ def status_path(home: Path | None = None) -> Path:
 
 
 def installed_app(home: Path | None = None) -> Path | None:
-    """Jarvis Community.app in .runtime, else None."""
+    """jarvis sky dive.app in .runtime, else None."""
     home = home or Path.home()
     for place in APP_PLACES:
         path = place if place.is_absolute() else home / place
@@ -74,17 +74,17 @@ MIC_WORDS = {
 
 
 def report(status: dict | None, app: Path | None, now: float | None = None) -> tuple[list[str], list[str]]:
-    """(lines to print, fixes) for Jarvis Community.app's own permissions."""
+    """(lines to print, fixes) for jarvis sky dive.app's own permissions."""
     now = time.time() if now is None else now
     if status is None:
         if app is None:
-            return ["Jarvis Community.app: not found in .runtime (CLI only)."], []
-        return [f"Jarvis Community.app at {app}: no check recorded yet."], [
-            "Open Jarvis Community.app once (from the .runtime folder) so it records its own permissions, then run freefall doctor again. "
-            "The permissions listed at the top belong to this terminal, not to Jarvis Community.app."
+            return ["jarvis sky dive.app: not found in .runtime (CLI only)."], []
+        return [f"jarvis sky dive.app at {app}: no check recorded yet."], [
+            "Open jarvis sky dive.app once (from the .runtime folder) so it records its own permissions, then run freefall doctor again. "
+            "The permissions listed at the top belong to this terminal, not to jarvis sky dive.app."
         ]
-    where = status.get("app_path") or (str(app) if app else "Jarvis Community.app")
-    lines = [f"Jarvis Community.app's own permissions (recorded by the app {_age(status['checked_at'], now)}, {where}):"]
+    where = status.get("app_path") or (str(app) if app else "jarvis sky dive.app")
+    lines = [f"jarvis sky dive.app's own permissions (recorded by the app {_age(status['checked_at'], now)}, {where}):"]
     lines.append(f"  {'Screen Recording':<17} {'ok' if status['screen_recording'] else 'MISSING'}")
     lines.append(f"  {'Accessibility':<17} {'ok' if status['accessibility'] else 'MISSING'}")
     lines.append(f"  {'Microphone':<17} {MIC_WORDS.get(status['microphone'], status['microphone'])}")
@@ -95,23 +95,23 @@ def report(status: dict | None, app: Path | None, now: float | None = None) -> t
     tail = "turn on Freefall (not this terminal), then quit and reopen Freefall."
     if not status["screen_recording"]:
         fixes.append(
-            "Jarvis Community.app cannot see the screen: Screen Recording is off for Freefall. Open "
+            "jarvis sky dive.app cannot see the screen: Screen Recording is off for Freefall. Open "
             f"{SETTINGS} > Screen & System Audio Recording, {tail}"
         )
     if not status["accessibility"]:
         fixes.append(
-            "Jarvis Community.app cannot read or use other apps, so no screen is sent and nothing is clicked or typed: "
+            "jarvis sky dive.app cannot read or use other apps, so no screen is sent and nothing is clicked or typed: "
             f"Accessibility is off for Freefall. Open {SETTINGS} > Accessibility (on macOS 27.3 and later: System & "
             f"App Protection Override), {tail} Already on? Remove Freefall with - and add this copy with +."
         )
     if status["microphone"] == "denied":
         fixes.append(
-            f"Jarvis Community.app cannot hear you: the microphone is off for Freefall. Open {SETTINGS} > Microphone and "
+            f"jarvis sky dive.app cannot hear you: the microphone is off for Freefall. Open {SETTINGS} > Microphone and "
             "turn on Freefall, or type your request instead."
         )
     if talk:
         fixes.append(
-            f"Jarvis Community.app's talk shortcut does not work: {talk} Pick another in Freefall > Settings > Shortcuts."
+            f"jarvis sky dive.app's talk shortcut does not work: {talk} Pick another in Freefall > Settings > Shortcuts."
         )
     return lines, fixes
 

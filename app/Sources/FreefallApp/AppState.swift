@@ -1341,7 +1341,7 @@ final class AppState: ObservableObject {
                 DispatchQueue.main.async {
                     guard let self, let s, self.session === s, token == self.pendingMic else { return }
                     if granted { self.setHandsFree(true) }
-                    else { self.recordStatus(); self.showProblem("Allow the Jarvis Community microphone in System Settings.") }
+                    else { self.recordStatus(); self.showProblem("Allow the jarvis sky dive microphone in System Settings.") }
                 }
             }
             return

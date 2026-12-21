@@ -65,10 +65,10 @@ public enum InputReadiness {
     static let settings = "System Settings > Privacy & Security"
 
     public static func screenRecording() -> Problem {
-        Problem(id: "screen-recording", short: "Allow Screen Recording for Jarvis Community",
-                full: "macOS denied screen access for this copy of Jarvis Community. Open \(settings) > "
-                    + "Screen & System Audio Recording, turn on Jarvis Community (not your terminal), then quit and reopen Jarvis Community. "
-                    + "If it is already on, remove Jarvis Community with - and add this copy with +.")
+        Problem(id: "screen-recording", short: "Allow Screen Recording for jarvis sky dive",
+                full: "macOS denied screen access for this copy of jarvis sky dive. Open \(settings) > "
+                    + "Screen & System Audio Recording, turn on jarvis sky dive (not your terminal), then quit and reopen jarvis sky dive. "
+                    + "If it is already on, remove jarvis sky dive with - and add this copy with +.")
     }
 
     /// Settings note for a switch that is on in System Settings but does not
@@ -79,17 +79,17 @@ public enum InputReadiness {
         if !p.screenRecordingWorks { off.append("Screen Recording") }
         if !p.accessibility { off.append(controlName) }
         guard !off.isEmpty else { return nil }
-        return "Already on for Jarvis Community in System Settings? macOS can keep the entry of an older copy after an "
-            + "update or a rebuild. In \(off.joined(separator: " and ")), select Jarvis Community, remove it with -, "
-            + "add this copy with +, then quit and reopen Jarvis Community."
+        return "Already on for jarvis sky dive in System Settings? macOS can keep the entry of an older copy after an "
+            + "update or a rebuild. In \(off.joined(separator: " and ")), select jarvis sky dive, remove it with -, "
+            + "add this copy with +, then quit and reopen jarvis sky dive."
     }
 
     public static func accessibility(controlName: String = ControlPermission.name()) -> Problem {
         Problem(id: "accessibility",
-                short: controlName == "Accessibility" ? "Allow Accessibility for Jarvis Community" : "Allow Jarvis Community in Protection Override",
-                full: "Jarvis Community cannot read or use other apps: \(controlName) is off for Jarvis Community, so no screen is sent "
-                    + "and nothing is clicked or typed. Open \(settings) > \(controlName), turn on Jarvis Community "
-                    + "(not your terminal). If it is already on, turn it off and on again, or remove Jarvis Community with - "
+                short: controlName == "Accessibility" ? "Allow Accessibility for jarvis sky dive" : "Allow jarvis sky dive in Protection Override",
+                full: "jarvis sky dive cannot read or use other apps: \(controlName) is off for jarvis sky dive, so no screen is sent "
+                    + "and nothing is clicked or typed. Open \(settings) > \(controlName), turn on jarvis sky dive "
+                    + "(not your terminal). If it is already on, turn it off and on again, or remove jarvis sky dive with - "
                     + "and add this copy with +.")
     }
 
@@ -98,12 +98,12 @@ public enum InputReadiness {
         case .allowed, .notAsked:
             return nil  // not asked yet: starting the mic asks macOS
         case .denied:
-            return Problem(id: "microphone", short: "Allow the microphone for Jarvis Community",
-                           full: "Jarvis Community cannot hear you: the microphone is off for Jarvis Community. Open \(settings) > "
-                               + "Microphone and turn on Jarvis Community, or type your request instead.")
+            return Problem(id: "microphone", short: "Allow the microphone for jarvis sky dive",
+                           full: "jarvis sky dive cannot hear you: the microphone is off for jarvis sky dive. Open \(settings) > "
+                               + "Microphone and turn on jarvis sky dive, or type your request instead.")
         case .restricted:
             return Problem(id: "microphone", short: "The microphone is blocked here",
-                           full: "Jarvis Community cannot hear you: the microphone is restricted on this Mac (by a profile "
+                           full: "jarvis sky dive cannot hear you: the microphone is restricted on this Mac (by a profile "
                                + "or Screen Time). Type your request instead.")
         }
     }

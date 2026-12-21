@@ -1,4 +1,4 @@
-name: Jarvis checks
+name: jarvis sky dive checks
 on: [push, pull_request]
 permissions:
   contents: read

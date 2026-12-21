@@ -523,7 +523,7 @@ class Session:
                 self.fast_answers = await planner.offers_model(voice_routes.FAST_MODEL)
                 if self.fast_answers:
                     self.v2_answer = getattr(planner, "short_answer", None)
-                log(f"Jarvis V2 planner ready. Quick answers available: {self.fast_answers}")
+                log(f"jarvis sky dive planner ready. Quick answers available: {self.fast_answers}")
         except asyncio.CancelledError:
             raise
         except Exception as exc:

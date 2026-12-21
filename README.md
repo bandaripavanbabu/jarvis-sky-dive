@@ -1,4 +1,4 @@
-# Jarvis V2
+# jarvis sky dive
 
 Try **“Jarvis, what time is it in London and what is 12 times 24?”** Jarvis can answer both locally. Add voice, preview a web search, or opt into an AI provider for help with your screen.
 
@@ -6,7 +6,7 @@ Try **“Jarvis, what time is it in London and what is 12 times 24?”** Jarvis 
 
 Copy this repository's GitHub link into a coding assistant that has terminal access to **your computer**. If the chat needs a request, paste this with the link.
 
-> Help me install and run Jarvis V2 from this repository. Read README.md and AGENTS.md first. Detect my operating system, check the code, run the offline self-test and show me one local answer. Ask before enabling voice, downloading models, sharing my screen, using an account or controlling apps. Tell me exactly what passed.
+> Help me install and run jarvis sky dive from this repository. Read README.md and AGENTS.md first. Detect my operating system, check the code, run the offline self-test and show me one local answer. Ask before enabling voice, downloading models, sharing my screen, using an account or controlling apps. Tell me exactly what passed.
 
 A chat that can only read the web can walk you through the commands. A cloud sandbox can test its own copy. Neither can install programs on your computer without a local connection. If the chat cannot read GitHub, download the source ZIP and provide the two instructions files.
 
@@ -19,11 +19,11 @@ A chat that can only read the web can walk you through the commands. A cloud san
 | ChatGPT plan via a trusted Codex CLI | Unavailable in this adapter | Optional |
 | Parakeet and Whisper MLX acceleration | Unavailable | Optional on Apple silicon |
 
-This community edition packages the V2 agent. It excludes personal dashboards, accounts, training data, media, wake listeners and hardware-specific knock detection. There is no always-on startup service. The local console recognizes English requests during a session. Saying “Jarvis” is optional.
+This project packages the Jarvis V2 agent. It excludes personal dashboards, accounts, training data, media, wake listeners and hardware-specific knock detection. There is no always-on startup service. The local console recognizes English requests during a session. Saying “Jarvis” is optional.
 
 ## First run
 
-Use 64-bit Python **3.12** (3.13 also supported). Download [Python](https://www.python.org/downloads/) if needed. In GitHub choose **Code → Download ZIP**, extract it and open a terminal inside the folder containing `jarvis.py`. Or copy **Code → HTTPS**, run `git clone <copied-url> jarvis-v2` with the actual URL and enter `cd jarvis-v2`.
+Use 64-bit Python **3.12** (3.13 also supported). Download [Python](https://www.python.org/downloads/) if needed. In GitHub choose **Code → Download ZIP**, extract it and open a terminal inside the folder containing `jarvis.py`. Or copy **Code → HTTPS**, run `git clone <copied-url> jarvis-sky-dive` with the actual URL and enter `cd jarvis-sky-dive`.
 
 **Windows PowerShell**
 
@@ -41,7 +41,7 @@ python3.12 jarvis.py --ask "Jarvis, 12 times 24"
 python3.12 jarvis.py
 ```
 
-Expect `Jarvis V2 local checks passed.` and `288.` The third command opens the console. Type `quit` to exit. These steps use the standard library, require no credentials and never access the screen or microphone. Regional clocks require a time zone database. The installer adds one on Windows.
+Expect `jarvis sky dive local checks passed.` and `288.` The third command opens the console. Type `quit` to exit. These steps use the standard library, require no credentials and never access the screen or microphone. Regional clocks require a time zone database. The installer adds one on Windows.
 
 Try `what version are you`, `open Calculator`, or `search YouTube for guitar lessons`. Launches are previews. Add `--allow-open` for a keyboard confirmation before opening anything. Search URLs include the query and may enter browser history. Use `--speak` for spoken typed answers. Windows uses the installed Windows PowerShell and System.Speech. macOS uses the system voice.
 
@@ -74,12 +74,12 @@ Install Apple's Command Line Tools with Swift 6 and check `swift --version`. Bui
 
 ```sh
 python3.12 install.py --mac-app
-open ".runtime/Jarvis Community.app"
+open ".runtime/jarvis sky dive.app"
 ```
 
 Keep the app beside its local environment. Use **Demo** for a first dry run. Review the sharing screen before selecting a provider. Choose Private mode for a single app where possible. You can use your own supported provider or an already installed, signed-in [Codex CLI](https://github.com/openai/codex) with an eligible ChatGPT plan. Sign in directly with the provider. Plans, models, rate limits and charges vary.
 
-For native hands-free speech, select a downloaded Whisper model under Voice and the Mac reply voice. Enable Hands-free for the session. Grant only the macOS permissions you choose for **Jarvis Community**. Screen Recording allows reading content, Accessibility allows reading and controlling apps, and Microphone allows voice. For a rebuild, macOS may ask again because the local signature can change. Keep one copy and restart it. Never turn off system security.
+For native hands-free speech, select a downloaded Whisper model under Voice and the Mac reply voice. Enable Hands-free for the session. Grant only the macOS permissions you choose for **jarvis sky dive**. Screen Recording allows reading content, Accessibility allows reading and controlling apps, and Microphone allows voice. For a rebuild, macOS may ask again because the local signature can change. Keep one copy and restart it. Never turn off system security.
 
 The V2 router can group up to three independent requests. In the native app, the grouped route requires the default ChatGPT provider, whole-screen scope and a supported mode such as Background. Eligible spoken facts use separate text-only requests without tools. Complex and screen-dependent requests can send screen context to the selected provider. Each request may count toward usage. Use **Esc twice** to stop a desktop task.
 

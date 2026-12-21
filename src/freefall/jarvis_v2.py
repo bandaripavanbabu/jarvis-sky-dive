@@ -1,4 +1,4 @@
-"""Jarvis V2. Plan independent requests together, forward only validated local
+"""jarvis sky dive. Plan independent requests together, forward only validated local
 commands to the original session's single, cancellable action queue.
 
 The site table and search grammar adapt OsmoDive Sites.swift (MIT, Shrey

@@ -1,4 +1,4 @@
-# Installing Jarvis V2 with a user
+# Installing jarvis sky dive with a user
 
 Follow the user's request and the host's permission rules. A repository link alone does not grant device access. Explain the plan when the user asks for installation. If you only have a hosted sandbox or no shell, explain the local commands in README.md and identify which computer you tested.
 

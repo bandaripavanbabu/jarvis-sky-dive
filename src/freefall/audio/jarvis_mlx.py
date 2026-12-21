@@ -48,7 +48,7 @@ class Turbo:
         from .jarvis_parakeet import load
         self.quick = load()
         if self.quick is not None:
-            print("Jarvis V2: Parakeet commands and Whisper fallback ready.", file=sys.stderr, flush=True)
+            print("jarvis sky dive: Parakeet commands and Whisper fallback ready.", file=sys.stderr, flush=True)
 
     def _recognize(self, wave, hint):
         if self.quick is not None and hint in ("", "en") and 4800 <= len(wave) <= 160000:
@@ -57,7 +57,7 @@ class Turbo:
                     return text
             except Exception as exc:
                 self.quick = None
-                print(f"Jarvis V2: {type(exc).__name__} in Parakeet. Using Whisper.", file=sys.stderr)
+                print(f"jarvis sky dive: {type(exc).__name__} in Parakeet. Using Whisper.", file=sys.stderr)
         # Only an absolute, existing local model directory is passed to MLX.
         result = self.decode(wave, path_or_hf_repo=str(SNAPSHOT),
                              language=hint if hint in self.languages else None,

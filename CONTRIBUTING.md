@@ -8,7 +8,7 @@ Run the offline checks from README.md, then run `install.py --dev` using the pla
 
 - Windows PowerShell — `& .\.runtime\venv\Scripts\python.exe -m pytest`
 - macOS — `.runtime/venv/bin/python -m pytest`
-- Mac demo — `".runtime/Jarvis Community.app/Contents/MacOS/JarvisAgent" --self-test "$PWD/.runtime/demo"` in a logged-in graphical session. Check `ok` and `disclosure_gate_held` in the generated result. This uses synthetic frames.
+- Mac demo — `".runtime/jarvis sky dive.app/Contents/MacOS/JarvisAgent" --self-test "$PWD/.runtime/demo"` in a logged-in graphical session. Check `ok` and `disclosure_gate_held` in the generated result. This uses synthetic frames.
 - Test real microphones, speakers and desktop actions separately on an authorized machine. State which operating systems and paths you actually tested. Keep the safety checks enabled.
 
 ## Before sharing

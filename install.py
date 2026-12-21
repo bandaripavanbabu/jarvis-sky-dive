@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / ".runtime"
 ENV = BUILD / "venv"
 PYTHON = ENV / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-APP = BUILD / "Jarvis Community.app"
+APP = BUILD / "jarvis sky dive.app"
 
 
 def run(*args):

@@ -1,4 +1,4 @@
-"""Local Jarvis V2 console. No screen capture, remote model or implicit launches."""
+"""Local jarvis sky dive console. No screen capture, remote model or implicit launches."""
 import argparse
 import asyncio
 from contextlib import aclosing
@@ -130,7 +130,7 @@ def main():
             raise SystemExit("Routing check failed.")
         if router.route("open Calculator and delete files", facts=False) is not None:
             raise SystemExit("Safety check failed.")
-        print("Jarvis V2 local checks passed.")
+        print("jarvis sky dive local checks passed.")
     elif args.listen:
         try:
             asyncio.run(listen(args))
@@ -139,7 +139,7 @@ def main():
     elif args.ask is not None:
         return int(not respond(args.ask, allow_open=args.allow_open, audio=args.speak))
     else:
-        print("Jarvis V2 | Local console | Type quit to stop.")
+        print("jarvis sky dive | Local console | Type quit to stop.")
         while True:
             text = input("You > ").strip()
             if text.lower().rstrip(".?!") in END:
