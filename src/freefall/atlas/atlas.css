@@ -1,0 +1,24 @@
+:root { color-scheme:dark; --line:#54ddff; --deep:#0c3457; --glass:#061522e0 }
+:root.red { --line:#ff6a58; --deep:#55192c; --glass:#240d16df }
+body { margin:0; color:#f2faff; font:14px system-ui,sans-serif; background:#020609 }
+main { position:absolute; inset:0; overflow:hidden; background:radial-gradient(ellipse at 60% 45%,var(--deep),#020609 77%) }
+canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab }
+canvas:active { cursor:grabbing }
+header,nav,section,footer,#tools { position:absolute; z-index:1 }
+header,small,footer { font:600 11px ui-monospace,monospace; letter-spacing:.18em; color:var(--line) }
+header { top:29px; left:4vw }
+strong { font:700 16px system-ui; letter-spacing:.23em; color:white }
+nav { top:20px; right:4vw }
+section { top:22%; left:4vw; width:min(25vw,320px); pointer-events:none; text-shadow:0 2px 6px black }
+h1 { margin:12px 0; font-size:clamp(24px,3.2vw,46px); line-height:1.09; font-weight:570; letter-spacing:-.035em; overflow-wrap:anywhere }
+#detail { line-height:1.5; color:#ccdae5; font-variant-numeric:tabular-nums }
+button { color:inherit; font:500 13px system-ui; border:1px solid color-mix(in srgb,var(--line) 40%,transparent); background:var(--glass); border-radius:8px; padding:8px 12px; min-width:36px; margin-left:5px; cursor:pointer }
+button:hover, button:focus-visible { color:var(--line); border-color:currentColor }
+#tools { right:4vw; bottom:24px }
+footer { left:4vw; bottom:35px; text-transform:uppercase; font-size:10px; letter-spacing:.09em }
+@media(max-width:700px) {
+  header { font-size:0 } strong { font-size:12px }
+  section { top:14%; width:90vw }
+  h1 { font-size:22px; margin:4px 0 }
+  footer { max-width:40vw; bottom:25px }
+}

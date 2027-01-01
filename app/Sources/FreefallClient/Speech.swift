@@ -77,7 +77,9 @@ public final class SystemSpeech: SpeechEngine {
         guard !t.isEmpty else { return nil }
         let u = AVSpeechUtterance(string: t)
         u.voice = voice
-        u.rate = rate
+        let red = JarvisPalette.shared.red
+        u.rate = red ? rate * 0.92 : rate
+        u.pitchMultiplier = red ? 0.74 : 1.0
         return u
     }
 

@@ -5,6 +5,7 @@ import SwiftUI
 /// Menu-bar popover: ask, pick a mode, watch the steps. Width 396.
 struct PopoverView: View {
     @ObservedObject var state: AppState
+    @ObservedObject private var palette = JarvisPalette.shared
     var openSettings: () -> Void = {}
     var openHistory: () -> Void = {}
     /// The tallest the box may be on the screen it opens on
@@ -158,8 +159,14 @@ struct PopoverView: View {
 
     var header: some View {
         HStack(spacing:8) {
-            Text("JARVIS").font(.system(size:17,weight:.semibold,design:.rounded)).tracking(4.4)
-                .foregroundStyle(P.ink)
+            Button { Atlas.shared.display(AtlasEvent(palette.red ? "blue" : "red")) } label: {
+                Text(palette.red ? "ULTRON" : "JARVIS")
+                    .font(.system(size:17,weight:.semibold,design:.rounded)).tracking(4.4)
+                    .foregroundStyle(palette.red ? Color.red : P.ink)
+            }.buttonStyle(.plain).help("Switch Jarvis / Ultron colors and local speech")
+            Button { Atlas.shared.display(AtlasEvent("globe")) } label: {
+                Image(systemName:"globe.americas.fill").foregroundStyle(palette.red ? Color.red : Console.cyan)
+            }.buttonStyle(ConsoleButton()).accessibilityLabel("Open Atlas").help("Globe and image inspector")
             Spacer()
             Button { state.voiceOn.toggle() } label: {
                 Image(systemName:state.voiceOn ? "speaker.wave.2.fill" : "speaker.slash")

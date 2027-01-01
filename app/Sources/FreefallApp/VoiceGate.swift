@@ -36,7 +36,7 @@ struct VoiceGate {
         }
         if voiced { loud += 1 }
         if frames.count >= 500 { frames.removeAll(); saturated = true; return nil }
-        guard quiet >= 18 else {return nil}
+        guard quiet >= 14 else {return nil}
         defer {self = VoiceGate()}
         return loud >= 6 ? frames : nil
     }

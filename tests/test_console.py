@@ -19,12 +19,22 @@ class ConsoleTest(unittest.TestCase):
         with patch("webbrowser.open") as web, patch("subprocess.Popen") as launch:
             self.assertTrue(jarvis.respond("Jarvis, 19 times 4 and what version are you?"))
             self.assertIn("76.", self.output.getvalue())
-            self.assertIn("version two", self.output.getvalue())
+            self.assertIn("version three", self.output.getvalue())
             self.assertTrue(jarvis.respond("Search YouTube for guitar lessons"))
             self.assertIn("guitar%20lessons", self.output.getvalue())
             self.assertFalse(jarvis.respond("open Calculator and send it"))
             web.assert_not_called()
             launch.assert_not_called()
+
+    def test_local_viewer_requires_approval(self):
+        with patch("webbrowser.open", return_value=True) as web, patch.object(sys.stdin, "isatty", return_value=True), \
+             patch("builtins.input", side_effect=["no", "yes"]):
+            self.assertTrue(jarvis.respond("open globe"))
+            self.assertFalse(jarvis.respond("open globe", allow_open=True))
+            web.assert_not_called()
+            self.assertTrue(jarvis.respond("open globe", allow_open=True))
+            web.assert_called_once()
+            self.assertTrue(web.call_args.args[0].startswith("file:"))
 
     def test_windows_confirmation(self):
         with patch.object(sys, "platform", "win32"), patch("subprocess.Popen") as launch, \

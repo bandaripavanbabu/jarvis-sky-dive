@@ -336,6 +336,13 @@ final class AppState: ObservableObject {
     @Published var draft = ""
     @Published var listening = false
     @Published private(set) var handsFree = false
+    @Published var launchVoice: Bool {
+        didSet { defaults.set(launchVoice, forKey: "launchVoice") }
+    }
+    @Published var launchAtlasHands: Bool {
+        didSet { defaults.set(launchAtlasHands, forKey: "launchAtlasHands") }
+    }
+    private var launchPending = true
     private var voiceGate = VoiceGate()
     private var listenAfter = 0.0
     private var pendingMic = UUID()
@@ -451,6 +458,8 @@ final class AppState: ObservableObject {
          loginItem: LaunchAtLogin = LaunchAtLogin(), microphones: AudioInputListing = CoreAudioInputs(),
          mic: any MicrophoneStreaming = MicStreamer()) {
         self.defaults = store
+        launchVoice = store.bool(forKey: "launchVoice")
+        launchAtlasHands = store.bool(forKey: "launchAtlasHands")
         self.memory = memory
         self.loginItem = loginItem
         self.microphones = microphones
@@ -950,6 +959,10 @@ final class AppState: ObservableObject {
     /// What the app does with a session's events. Separate from opening it,
     /// so tests can drive a session that never connects anywhere.
     func wire(_ s: ClientSession) {
+        s.events.atlas = { [weak self, weak s] event in
+            guard let self, let s, self.session === s, self.disclosureAccepted, !self.firstLook else { return }
+            Atlas.shared.display(event)
+        }
         s.events.connected = { [weak self, weak s] created in
             guard let self, let s, self.session === s else { return }
             self.status = .connected
@@ -981,6 +994,19 @@ final class AppState: ObservableObject {
             let queued = self.pendingText
             self.pendingText.removeAll()
             queued.forEach { self.session?.sendText($0.text, replay: $0.replay) }
+            // Consume this opportunity once. Never restart stopped sensors on reconnection.
+            if self.launchPending && !self.firstLook {
+                self.launchPending = false
+                if !self.quietSessions, !self.live, !s.stopped, self.reconnectAttempt == 0,
+                   queued.isEmpty, s.config.ownerToken != nil,
+                   BrainLaunch.localEndpoint(s.config.brainURL.absoluteString) != nil {
+                    if self.launchVoice, created.voice_local == true,
+                       self.localSession() != nil, MicStreamer.permission == .authorized {
+                        self.setHandsFree(true)
+                    }
+                    if self.launchAtlasHands { Atlas.shared.openWithAuthorizedHands() }
+                }
+            }
             if self.reconnectAttempt > 0 {  // back after a drop: say so
                 self.reconnectAttempt = 0
                 self.notify(.reconnected, state: .done)
@@ -1183,6 +1209,8 @@ final class AppState: ObservableObject {
     }
 
     func stop() {
+        launchPending = false
+        Atlas.shared.close()
         endHandsFree()
         pendingText.removeAll()  // a request still waiting for the brain is dropped too
         session?.userStop()

@@ -210,6 +210,16 @@ def match(
     # Do this before stripping sentence punctuation: a final dot or ! may
     # belong to the address. Keep multi-part requests on the planner path.
     request = _POLITE.sub("", without_address(text))
+    # Only rewrite complete navigation requests. Never rewrite dictated text.
+    nav = request.casefold().rstrip("?.! ")
+    if m := re.fullmatch(r"scroll (?:this |the )?(?:page|screen) (up|down)", nav):
+        request = "scroll " + m[1]
+    elif m := re.fullmatch(r"(?:(left|right|double) )?(?:click|tap) (?:on )?(?:this|here|the cursor|where i am pointing)", nav):
+        request = (m[1] + " " if m[1] in ("right", "double") else "") + "click"
+    elif re.fullmatch(r"(?:open|create|make) (?:a |another )?new tab in (?:google )?chrome", nav):
+        if not isinstance(app, str) or app.lower() not in {"google chrome", "chrome", "chrome.exe"}:
+            return None
+        request = "new tab"
     if answer := local_reply(text):
         return Intent("say", text=answer)
     # Strip a spoken question mark only for simple navigation. Preserve

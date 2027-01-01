@@ -368,6 +368,12 @@ struct SettingsView: View {
                 Text("The microphone opens while you hold the talk keys. It stays open during Hands-free or Live. A chosen microphone that is unplugged falls back to the system default.")
                     .font(T.callout).foregroundStyle(P.ink2)
             }
+            Section(header: FormHeader("First connection after launch")) {
+                Toggle("Start Hands-free with local speech", isOn: $state.launchVoice)
+                Toggle("Open Atlas with camera gestures", isOn: $state.launchAtlasHands)
+                Text("Try each control manually first. These options require existing permissions. Nearby speech can trigger actions and send screen context to your provider. The camera controls only Atlas. Stop Hands-free in the menu and stop Hands in Atlas.")
+                    .font(T.callout).foregroundStyle(P.ink2)
+            }
             Section(header: FormHeader("Speech to text")) {
                 Toggle(isOn: Binding(get: { state.voiceLocal }, set: { on in state.setVoiceLocal(on) })) {
                     VStack(alignment: .leading, spacing: 2) {

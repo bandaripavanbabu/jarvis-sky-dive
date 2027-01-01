@@ -91,8 +91,17 @@ public struct GuideMark: Equatable, Sendable {
     }
 }
 
+public struct AtlasEvent: Decodable {
+    public let view: String
+    public var names: [String]?
+    public var coords: [Double]?
+    public var km: Int?
+    public init(_ view: String) { self.view = view }
+}
+
 /// What the UI (or freefall-client) hears about. All callbacks run on the main queue.
 public struct SessionEvents {
+    public var atlas: (AtlasEvent) -> Void = { _ in }
     public var log: (String) -> Void = { _ in }
     public var connected: (SessionCreated) -> Void = { _ in }
     public var disconnected: (String) -> Void = { _ in }
@@ -345,6 +354,7 @@ public final class ClientSession {
         var data = (try? JSONValue.from(create)) ?? [:]
         if case .object(var o) = data {
             o["drive_consent"] = .bool(config.driveConsent)
+            o["platform"] = .string("macos")
             if let token = config.ownerToken {
                 // Prove the token without sending it, and ask the brain to prove it too.
                 let nonce = BrainLaunch.newOwnerToken()
@@ -941,6 +951,10 @@ public final class ClientSession {
             if let r = try? env.payload(ConfirmRequest.self) { confirm(r) }
         case EventType.inkDraw:
             if let i = try? env.payload(InkDraw.self) { ink(i) }
+        case "jarvis.display":
+            guard brainVerified, config.ownerToken != nil, !stopped, !takeoverPending,
+                  let presentation = try? env.payload(AtlasEvent.self) else { return }
+            events.atlas(presentation)
         case EventType.say:
             if let s = try? env.payload(SayEvent.self) { say(s.text) }
         case EventType.taskUpdated:

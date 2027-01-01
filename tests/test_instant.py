@@ -609,3 +609,37 @@ def test_open_refusals_stay_instant_and_never_call_planner(
 
     asyncio.run(run())
     assert net.calls == []
+
+
+def test_extra_navigation_requests_respect_target_and_dictation():
+    text = "Ultron, open a new tab in Chrome"
+    assert instant.match(text, platform="macos", app="Google Chrome").keys == ("cmd", "t")
+    assert instant.match(text, platform="windows", app="chrome.exe").keys == ("control", "t")
+    for app in (None, "Notes", "Firefox", "Chrome Canary"):
+        assert instant.match(text, app=app) is None
+    assert instant.match("scroll this page down").dy == 360
+    assert instant.match("tap where I am pointing").kind == "click"
+    assert instant.match("type click here").text == "click here"
+    assert instant.match("don't click this") is None
+
+
+def test_atlas_local_owner_session(monkeypatch):
+    net = NoNetwork(monkeypatch)
+
+    async def run():
+        async with client() as (ws, s):
+            s.platform = "macos"
+            assert s.owner
+            await send(ws, "input.text.append", text="Hey Ultron!")
+            assert await until(ws, "jarvis.display") == {"view": "red"}
+            assert (await until(ws, "say"))["text"] == "I have come to save the world."
+            await send(ws, "input.text.append", text="show a route from London to Tokyo")
+            route = await until(ws, "jarvis.display")
+            assert route["km"] == 9561
+            assert route["names"] == ["London", "Tokyo"]
+            assert not s.turn_busy()
+            await send(ws, "input.text.append", text="close globe")
+            assert await until(ws, "jarvis.display") == {"view": "close"}
+
+    asyncio.run(run())
+    assert net.calls == []

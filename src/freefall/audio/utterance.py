@@ -106,6 +106,8 @@ _STOP_WORDS = {
     "ألغ",
     "الغ",
     # Hindi, Chinese, Japanese, Korean, Russian
+    "ruko", "ruk jao", "bas karo", "बस करो", "जार्विस रुको",
+    "adios jarvis", "bye my man", "see you later",
     "रुको",
     "बंद करो",
     "रुक जाओ",
@@ -127,13 +129,15 @@ _STOP_WORDS = {
     "отмена",
 }
 _STOP_WORDS = {_norm(w) for w in _STOP_WORDS}
-_POLITE = r"hey|ok|okay|please|jarvis|freefall|s'il te plait|por favor|bitte|من فضلك"
+_POLITE = r"hey|ok|okay|please|jarvis|ultron|freefall|s'il te plait|por favor|bitte|من فضلك"
 _LEAD = re.compile(rf"^(?:(?:{_POLITE})\s+)+")
 _TRAIL = re.compile(rf"(?:\s+(?:{_POLITE}))+$")
 
 
 def is_stop(text: str) -> bool:
     s = _norm(clean_transcript(text))
+    if s in _STOP_WORDS:
+        return True
     s = _TRAIL.sub("", _LEAD.sub("", s)).strip()
     if s in _STOP_WORDS:
         return True

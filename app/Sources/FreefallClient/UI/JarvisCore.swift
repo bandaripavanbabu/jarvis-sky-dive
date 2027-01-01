@@ -1,8 +1,14 @@
 import SwiftUI
 
+public final class JarvisPalette: ObservableObject {
+    public static let shared = JarvisPalette()
+    @Published public var red = false
+}
+
 /// One dial for the pointer, the command panel and the application mark.
 /// Stroke widths scale independently at small sizes to preserve legibility.
 public struct JarvisCore: View {
+    @ObservedObject private var mode=JarvisPalette.shared
     public var state: BuddyState
     public var time: Double
     public var level: Double
@@ -14,6 +20,7 @@ public struct JarvisCore: View {
 
     public var body: some View {
         let movement = Theme.Motion.reduce ? 0 : time
+        let red = mode.red
         Canvas { ctx, size in
             let d = min(size.width, size.height)
             let fine = d > 46
@@ -25,9 +32,9 @@ public struct JarvisCore: View {
             case .paused, .waiting: bright = Color(nsColor: NSColor(hex: 0xFFE694)); base = .orange
             case .error: bright = Color(nsColor: NSColor(hex: 0xFFB2B9)); base = Color(nsColor: NSColor(hex: 0xFF365C))
             case .done: bright = Color(nsColor: NSColor(hex: 0xABFFE4)); base = .mint
-            default: bright = Color(nsColor: NSColor(hex: 0x82F3FF)); base = Color(nsColor: NSColor(hex: 0x188CFF))
+            default: bright = Color(nsColor: NSColor(hex: red ? 0xFF9181 : 0x82F3FF)); base = Color(nsColor: NSColor(hex: red ? 0xFF152E : 0x188CFF))
             }
-            let void = Color(nsColor: NSColor(hex: 0x030D1F))
+            let void = Color(nsColor: NSColor(hex: red ? 0x21030A : 0x030D1F))
             ctx.translateBy(x: size.width/2, y: size.height/2)
             ctx.scaleBy(x: d/100, y: d/100)
             func disc(_ r: CGFloat) -> Path { Path(ellipseIn: CGRect(x: -r, y: -r, width: r*2, height: r*2)) }
@@ -96,6 +103,15 @@ public struct JarvisCore: View {
                     glyph.move(to: CGPoint(x:Double(i)*10,y:y)); glyph.addLine(to: CGPoint(x:Double(i)*10,y:y+0.4))
                 }
             default:
+                if red {
+                    for j in 0..<3 {
+                        let tr = CGAffineTransform(rotationAngle: Double(j)*Double.pi*2/3)
+                        glyph.move(to: CGPoint(x:-10,y:-8).applying(tr))
+                        glyph.addLine(to: CGPoint(x:0,y:-15).applying(tr))
+                        glyph.addLine(to: CGPoint(x:10,y:-8).applying(tr))
+                    }
+                    break
+                }
                 // A squared cap and cut corner echo the Jarvis dashboard lettering.
                 glyph.move(to: CGPoint(x:-5,y:-12)); glyph.addLine(to: CGPoint(x:10,y:-12))
                 glyph.addLine(to: CGPoint(x:10,y:6)); glyph.addLine(to: CGPoint(x:3,y:13))

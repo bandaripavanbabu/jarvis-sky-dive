@@ -258,7 +258,7 @@ def test_bounded_speech_vocabulary():
     assert eligible("open Safari and Calendar.", 0.999)
     assert eligible("Jarvis, stop!", 1)
     assert not eligible("open Safari", float("nan"))
-    assert "version two" in v2.local("What version are you?")
+    assert "version three" in v2.local("What version are you?")
 
 
 def test_whisper_on_parakeet_error():

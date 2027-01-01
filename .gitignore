@@ -23,6 +23,13 @@ src/freefall/**
 !src/freefall/**/
 !src/freefall/**/*.py
 !src/freefall/OSMODIVE-LICENSE
+!src/freefall/cities.json
+!src/freefall/atlas/index.html
+!src/freefall/atlas/atlas.css
+!src/freefall/atlas/atlas.js
+!src/freefall/atlas/gesture.js
+!src/freefall/atlas/depth.js
+!src/freefall/atlas/land.js
 !src/freefall/tested_models.json
 !src/freefall/model_picks.json
 !src/freefall/update_keys.json
@@ -39,6 +46,7 @@ app/Resources/*
 !/tests/
 tests/*
 !tests/*.py
+!tests/test_atlas.js
 **/__pycache__/
 **/.DS_Store
 **/.env*

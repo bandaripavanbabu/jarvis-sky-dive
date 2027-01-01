@@ -12,6 +12,7 @@ import webbrowser
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from freefall import jarvis_v2 as router
 from freefall.open_links import link_error
+from freefall.visuals import display, viewer_url
 
 WIN_APPS = {"Calculator": "System32/calc.exe", "Notepad": "System32/notepad.exe",
             "Paint": "System32/mspaint.exe", "File Explorer": "explorer.exe"}
@@ -51,6 +52,24 @@ def speak(text):
 
 
 def respond(text, *, allow_open=False, audio=False):
+    if event := display(text):
+        if event["view"] in ("globe", "inspect"):
+            print(event["reply"])
+            if audio:
+                speak(event["reply"])
+            if not allow_open:
+                print("Preview only. Use --allow-open to open the local Atlas viewer.")
+                return True
+            if not sys.stdin.isatty() or input("Open Atlas in your browser? Type yes to confirm: ").strip().lower() != "yes":
+                print("Cancelled.")
+                return False
+            try:
+                return webbrowser.open(viewer_url(event))
+            except (OSError, webbrowser.Error):
+                print("Could not launch the local viewer.")
+                return False
+        print("Use the native Mac agent or the controls inside Atlas for this command.")
+        return False
     batch = router.route(text, facts=False)
     if batch is None:
         print("No local match. Try 'what time is it', '12 times 24' or 'open Calculator'.")
@@ -95,7 +114,7 @@ async def listen(args):
     print("Loading local speech. Say stop or press Ctrl+C to end.")
     await engine.warm()
     while True:
-        detector = EnergyVAD(hangover_ms=720)
+        detector = EnergyVAD(hangover_ms=560)
         print("Listening...", flush=True)
         # Close the stream before decoding, confirming or speaking.
         async with aclosing(mic_chunks()) as chunks:
@@ -126,7 +145,7 @@ def main():
     args = parser.parse_args()
     if args.self_test:
         batch = router.route("Jarvis, what version are you and 12 times 24?", facts=False)
-        if not batch or [x.text for x in batch.parts] != ["Jarvis version two is online.", "288."]:
+        if not batch or [x.text for x in batch.parts] != ["Jarvis version three is online.", "288."]:
             raise SystemExit("Routing check failed.")
         if router.route("open Calculator and delete files", facts=False) is not None:
             raise SystemExit("Safety check failed.")

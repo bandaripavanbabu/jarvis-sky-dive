@@ -28,6 +28,10 @@ def mac_app():
     (contents / "MacOS").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(folder / "FreefallApp", contents / "MacOS/JarvisAgent")
     (contents / "MacOS/JarvisAgent").chmod(0o755)
+    resources = contents / "Resources" / "Atlas"
+    resources.mkdir(parents=True, exist_ok=True)
+    for asset in ("index.html", "atlas.css", "atlas.js", "land.js", "depth.js", "gesture.js"):
+        shutil.copyfile(ROOT / "src/freefall/atlas" / asset, resources / asset)
     info = plistlib.loads((ROOT / "app/Resources/Freefall-Info.plist").read_bytes())
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     (BUILD / "brain.json").write_text(json.dumps({"python": str(PYTHON), "root": str(ROOT)}))

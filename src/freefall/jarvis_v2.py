@@ -60,6 +60,7 @@ _APPS = {
         "Numbers",
         "Pages",
         "Keynote",
+        "WhatsApp",
         "Discord",
         "Slack",
         "Google Chrome",
@@ -162,11 +163,13 @@ def local(text: str) -> str | None:
     if low in {
         "what version are you",
         "which version are you",
+        "are you running v3",
+        "are you running version three",
         "are you running v2",
         "are you running version two",
         "what version of jarvis is this",
     }:
-        return "Jarvis version two is online."
+        return "Jarvis version three is online."
     if (clock := _CLOCK.fullmatch(low)) and (zone := _ZONES.get(clock[1])):
         try:
             now = datetime.now(ZoneInfo(zone))
@@ -296,7 +299,7 @@ class Batch:
 def route(text: str, *, facts: bool) -> Batch | None:
     if not text.isprintable() or len(text) > 360:
         return None
-    clean = voice_routes.without_address(text).strip().rstrip("?.! ")
+    clean = voice_routes.local_language(voice_routes.without_address(text).strip().rstrip("?.!। "))
     clean = re.sub(r"^(?:please |could you |can you )+", "", clean, flags=re.I)
     if url := site(clean):
         return Batch((instant.Intent("open", text=url),))

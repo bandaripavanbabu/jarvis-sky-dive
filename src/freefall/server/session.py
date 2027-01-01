@@ -15,7 +15,7 @@ from io import BytesIO
 
 from PIL import Image
 
-from .. import draw, instant, voice_routes, jarvis_v2
+from .. import draw, instant, voice_routes, jarvis_v2, visuals
 from ..app_notes import AppNotes
 from ..audio import local_speech
 from ..audio.local_speech import LocalSpeechError, is_local
@@ -1116,6 +1116,17 @@ class Session:
                 not self.private_capture or routine.target != self.target_app or (mode or self.mode) == "guide"
             ):
                 raise ValueError("share the routine's target app in an acting mode or dry-run")
+        # Presentation events carry only local display state. No model, replay,
+        # queued routine or external client can request a camera or file picker.
+        if (user and self.owner and self.platform == "macos" and not routine
+                and key is None and provider is None and not self.guard_tripped()):
+            if event := visuals.display(text):
+                reply = event.pop("reply")
+                await self.emit("jarvis.display", **event)
+                await self.label("Listening")
+                if reply:
+                    await self.emit("say", text=reply)
+                return
         # Instant commands ("scroll down", "next tab", ...) run without a model.
         # A task re-activated from the list or sent to a named provider is
         # always planned by the model.

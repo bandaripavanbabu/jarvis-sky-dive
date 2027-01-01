@@ -16,7 +16,11 @@ Use Jarvis only on authorized devices, with the consent of anyone whose data or 
 | Install or model download | Package and model hosts receive normal download requests. The speech downloader checks the expected hashes. |
 | Console with local Whisper | Microphone audio is processed locally. Transcripts appear in the terminal. Replies use system speech. |
 | Confirmed search | The browser and named site receive the query URL. Browser history and signed-in sessions may apply. |
+| Atlas globe and image relief | Atlas uses bundled geography and processes the selected image in memory. Browser history may contain the local viewer path and route endpoints. Like any visible window, Atlas can appear in shared screen context. |
+| Optional Mac gestures | Apple Vision processes camera frames locally. Only hand coordinates, confidence and timing reach the embedded viewer. Closing or minimizing Atlas stops its camera. Gestures cannot inject desktop input. |
 | Desktop AI and remote speech | Depending on provider and scope, requests may include prompts, images, app text, audio, transcripts and saved context. Review the provider's retention terms and costs. Desktop dry-run can still capture and transmit data. |
+
+Hands-free and Atlas camera startup are separate opt-ins in Voice settings. Approve the sensors manually before enabling either. On later launches, nearby speech may start requests with screen context under the selected provider and scope. Disable the startup switches to prevent future automatic starts. For the current session, turn off Hands-free in the panel and stop Hands in the Atlas title bar.
 
 ## Local storage
 

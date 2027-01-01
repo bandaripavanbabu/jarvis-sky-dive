@@ -24,6 +24,7 @@ struct ConsoleButton: ButtonStyle {
 
 /// Only the instrument redraws. The rest of the panel never subscribes to the pointer clock.
 struct JarvisInstrument: View {
+    @ObservedObject private var palette = JarvisPalette.shared
     let model: BuddyModel
     let state: BuddyState
     let compact: Bool
@@ -40,7 +41,7 @@ struct JarvisInstrument: View {
                     let gap = side*0.55
                     let available = w-gap
                     guard available > 0 else { return }
-                    let c = state == .idle ? Console.cyan : state.dot
+                    let c = palette.red ? Color.red : (state == .idle ? Console.cyan : state.dot)
                     ctx.translateBy(x:w,y:h)
                     for sign in [CGFloat(-1),1] {
                         var bars=Path()
@@ -54,7 +55,7 @@ struct JarvisInstrument: View {
                             bars.move(to:CGPoint(x:x,y:-height))
                             bars.addLine(to:CGPoint(x:x,y:height))
                         }
-                        let grad=Gradient(colors:[c.opacity(0.96),Theme.Cursor.blue.opacity(0.77),c.opacity(0.17)])
+                        let grad=Gradient(colors:[c.opacity(0.96),(palette.red ? Color.orange : Theme.Cursor.blue).opacity(0.77),c.opacity(0.17)])
                         ctx.stroke(bars,with:.linearGradient(grad,startPoint:CGPoint(x:sign*gap,y:0),endPoint:CGPoint(x:sign*w,y:0)), style:StrokeStyle(lineWidth:1.45,lineCap:.round))
                     }
                 }
